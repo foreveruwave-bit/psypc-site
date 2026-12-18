@@ -3,10 +3,11 @@ import Head from './Head';
 import { SPONSORS_MAIN, SPONSORS, ADS, type Sponsor } from '../lib/data';
 
 function Slot({ s }: { s: Sponsor }) {
+  const src = s.logo ? `/psypc-site${s.logo.startsWith('/') ? s.logo : `/${s.logo}`}` : null;
+
   return (
     <div className="slot" title={s.name}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {s.logo && <img src={s.logo} alt={s.name} />}
+      {src && <img src={src} alt={s.name} />}
     </div>
   );
 }
